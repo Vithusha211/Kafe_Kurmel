@@ -1,20 +1,14 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import LoginScreen from './src/screens/auth/LoginScreen';
+import FlashScreen from './src/screens/auth/FlashScreen';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [showFlashScreen, setShowFlashScreen] = useState(true);
+  const finishFlashScreen = useCallback(() => setShowFlashScreen(false), []);
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  if (showFlashScreen) {
+    return <FlashScreen onFinished={finishFlashScreen} />;
+  }
+
+  return <LoginScreen navigation={{ goBack: () => {}, navigate: () => {} }} />;
+}
